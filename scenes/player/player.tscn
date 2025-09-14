@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://xris1k43g0xh"]
+
+[ext_resource type="Script" uid="uid://dvhnaup5gls48" path="res://scripts/player/player.gd" id="1_75vfm"]
+[ext_resource type="Texture2D" uid="uid://eag64t845dup" path="res://assets/Character/Idle/Character_Idle.png" id="2_0owmy"]
+[ext_resource type="Texture2D" uid="uid://3ts83uxp2mo" path="res://assets/Character/Walk/Back Facing/Character_Walk_Back_1.png" id="3_qek5x"]
+[ext_resource type="Texture2D" uid="uid://d3rnqkf15fij3" path="res://assets/Character/Walk/Back Facing/Character_Walk_Back_2.png" id="4_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://ddrk7hjdj8yel" path="res://assets/Character/Walk/Front Facing/Character_Walk_Front_1.png" id="5_h17s1"]
+[ext_resource type="Texture2D" uid="uid://ck4ucceg3bola" path="res://assets/Character/Walk/Front Facing/Character_Walk_Front_2.png" id="6_je7p5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n7ghd"]
+radius = 143.0
+height = 546.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nvl01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0owmy")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qek5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5gtgg")
+}],
+"loop": true,
+"name": &"walk_back",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_h17s1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_je7p5")
+}],
+"loop": true,
+"name": &"walk_front",
+"speed": 8.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(0.3, 0.3)
+motion_mode = 1
+script = ExtResource("1_75vfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, -2)
+shape = SubResource("CapsuleShape2D_n7ghd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4, 0)
+sprite_frames = SubResource("SpriteFrames_nvl01")
+animation = &"idle"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)

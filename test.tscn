@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://ikddyiyvymm3"]
+
+[ext_resource type="PackedScene" uid="uid://f5ispvywpbun" path="res://scenes/map/map.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://xris1k43g0xh" path="res://scenes/player/player.tscn" id="2_8uh7m"]
+
+[node name="Node" type="Node"]
+
+[node name="Map" parent="." instance=ExtResource("1_37kl0")]
+position = Vector2(-121, 1341)
+tile_map_data = PackedByteArray()
+
+[node name="Player" parent="." instance=ExtResource("2_8uh7m")]
+position = Vector2(151, 7435)
